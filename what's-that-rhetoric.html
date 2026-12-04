@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What's That Rhetoric?!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--surf:#fff;--ink:#15203b;--mute:#56627e;--line:#d3daea;--tile:#203a72;--gold:#f2c14e;--ok:#1d7f55;--bad:#c13b2c;--acc:#2f56d0;--okbg:#d8f1e4;--badbg:#f8dcd7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1527;--surf:#18223b;--ink:#e8edf8;--mute:#9aa8c7;--line:#2b3857;--tile:#2a4a8f;--ok:#4cc38a;--bad:#ff7d6b;--acc:#7f9cff;--okbg:#173a2d;--badbg:#432220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1527;--surf:#18223b;--ink:#e8edf8;--mute:#9aa8c7;--line:#2b3857;--tile:#2a4a8f;--ok:#4cc38a;--bad:#ff7d6b;--acc:#7f9cff;--okbg:#173a2d;--badbg:#432220;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,.display{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 8px}
+h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+h1 small{font:400 .85rem Figtree,sans-serif;color:var(--mute);margin-left:8px}
+select,input{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.t{display:flex;align-items:center;gap:6px;background:var(--surf);border:2px solid var(--line);border-radius:12px;padding:5px 6px;cursor:pointer}
+.t.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.t input{width:96px;border:0;background:transparent;font-weight:600;padding:2px 4px}
+.t b{font:800 1.3rem "Bricolage Grotesque",sans-serif;min-width:3.2ch;text-align:right}
+.t button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1rem;line-height:1}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tabs button,.pill{font:600 .95rem Figtree,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.tabs button.on,.pill.on{background:var(--tile);color:#fff;border-color:var(--tile)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.hint{color:var(--mute);margin:10px 0}
+.msg{min-height:1.5em;margin:0 0 6px;font-weight:600}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cat{background:var(--tile);color:#fff;border-radius:8px;padding:8px 4px;text-align:center;font:600 clamp(.68rem,2.2vw,.95rem)/1.2 "Bricolage Grotesque",sans-serif;display:flex;align-items:center;justify-content:center;min-height:56px}
+.tile{background:var(--tile);color:var(--gold);border:0;border-radius:8px;min-height:clamp(56px,11vw,84px);font:800 clamp(1.2rem,4vw,2rem) "Bricolage Grotesque",sans-serif;cursor:pointer}
+.tile:disabled{background:var(--surf);border:1px dashed var(--line);cursor:default}
+.tile:not(:disabled):hover{filter:brightness(1.2)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mg>div{display:flex;flex-direction:column;gap:8px}
+.m,.opt{font:inherit;text-align:left;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.m.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.m.ok,.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.m.ok{opacity:.6}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:10px}
+.q{font:600 clamp(1.15rem,3.4vw,1.6rem)/1.35 "Bricolage Grotesque",sans-serif;margin:6px 0 16px}
+.a{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--ok);margin:8px 0 14px}
+.meta{color:var(--mute);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.why{margin:14px 0 10px}
+.btn{font:600 1rem Figtree,sans-serif;padding:10px 16px;border-radius:10px;border:0;background:var(--tile);color:#fff;cursor:pointer;margin:0 8px 8px 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;text-decoration:underline;padding:4px 0}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(8,12,24,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.modal .card{width:100%;max-width:680px;margin:0;max-height:100%;overflow:auto}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:560px){.mg{gap:6px}.m{padding:9px;font-size:.9rem}.t input{width:70px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<div class="top"><h1>What's That Rhetoric?!<small>ENL 257 Final Exam Review</small></h1>
+<label>Play as <select id="tc"><option value="1">Solo</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select> <span id="tl">player</span></label></div>
+<div class="teams" id="teams"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="modal" id="modal" hidden></div>
+<script>
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5),E=s=>String(s).replace(/[&<"]/g,c=>({"&":"&amp;","<":"&lt;",'"':"&quot;"}[c]));
+const J=[
+["Branches & Basics",[
+["Aristotle’s branch of rhetoric that decides what action to take in the future.","Deliberative"],
+["Judging past events, as in a court of law, is this branch (also called judicial).","Forensic"],
+["Praise or blame at ceremonial occasions, where the audience isn’t asked to act.","Epideictic"]]],
+["That's Kairotic; or The Rhetorical Situation",[
+["This Greek term means the timely, appropriate moment, and saying the right thing in the right way.","Kairos"],
+["Audience, context, purpose, genre, and exigence are part of this.","The rhetorical situation"],
+["The beliefs of the audience and those of the speaker are referred to as this.","Constraints"]]],
+["The Appeals",[
+["The appeal built on a speaker’s credibility, character, and trustworthiness.","Ethos"],
+["Facts, statistics, evidence, and cause-and-effect reasoning make up this appeal.","Logos"],
+["Crowley and Hawhee’s term for making an issue come alive so audiences see what’s at stake.","Enargeia"]]],
+["Canons, Style, & Arrangement",[
+["The canons of rhetoric number this many. Name at least four.","Five: invention, arrangement, style, delivery, memory"],
+["Planning out your words so your text is more formal","Periodic style"],
+["When the rhetoric considers how patterns and repetition can contribute to the discourse","Arrangement"]]],
+["Sophists & Memory",[
+["This Sicilian philosopher, credited with founding sophism, wrote “Encomium of Helen.”","Gorgias"],
+["An encomium is this kind of speech or writing.","One that praises someone, also known as epideictic"],
+["DeLuca categorizes the types of memory as individual, social, collective, and this one, which stresses plurality and questioning.","Public memory"]]]];
+const MP={
+terms:[["Epideictic","Praise or blame; audience isn’t asked to act"],["Deliberative","Debates what action to take in the future"],["Forensic","Judges past events, as in a courtroom"],["Kairos","The timely, appropriate moment"],["Enargeia","Making an issue vivid for the audience"],["Sprezzatura","Seeming nonchalant about style"],["Anaphora","Repeating words at the start of sentences"],["Antithesis","Contrasting ideas in parallel structure"]]};
+const Q={
+appeals:{n:"Appeals & Timeliness",o:["Ethos","Pathos","Logos","Kairos"],i:[
+["“As a pediatrician with 20 years of experience, I can tell you this vaccine is safe.”",0,"Credentials build credibility."],
+["“Picture one child shivering alone tonight in an unheated apartment.”",1,"Vivid imagery (enargeia) stirs emotion."],
+["“A study of 5,000 students found that sleep before an exam raised scores.”",2,"Evidence and data = logos."],
+["A charity posts its donation link the day after a major hurricane.",3,"The message fits the moment; it is kairotic."],
+["An author lists her sources and discloses who funded her research.",0,"Transparency = ethos."],
+["Calling a tax cut “relief” and a regulation “red tape.”",1,"Honorific and pejorative language evoke feeling = pathos."],
+["“If we cut bus routes, ridership falls, so fewer people reach their jobs.”",2,"Cause-and-effect reasoning = logos."],
+["A store runs its back-to-school sale in the first week of August.",3,"Seizing the timely opportunity = kairos."]]},
+branches:{n:"Branches",o:["Deliberative","Forensic","Epideictic"],i:[
+["A senator urges Congress to pass a budget next month.",0,"Future action = deliberative."],
+["A prosecutor explains what happened on the night of the crime.",1,"Judging past events = forensic/judicial."],
+["A eulogy honoring a beloved teacher.",2,"Praise at a funeral = epideictic."],
+["Reagan’s address to the nation after the Challenger disaster.",2,"A national eulogy = epideictic."],
+["A town hall debate on whether to build a new school.",0,"Future action = deliberative"],
+["A defense attorney’s closing argument.",1,"Judging the past in a court of law = forensic/judicial"],
+["A graduation speech celebrating the class.",2,"Praise; no action = epideictic."],
+["Gorgias defending Helen of Troy from blame.",2,"An encomium aslo = epideictic."]]},
+canons:{n:"Canons",o:["Invention","Arrangement","Style","Delivery","Memory"],i:[
+["Choosing metaphors, antithesis, or a casual tone.",2,"Word choice and devices are <strong>style</strong>."],
+["Deciding the order of a speech’s parts and how paragraphs flow.",1,"Structure is <strong>arrangement</strong>."],
+["Choosing the genre that is most likely to persuade your audience.",3,"Delivery is <strong>how the message is shared</strong>."],
+["Evoking a community’s shared remembrances to connect with an audience.",4,"Empoloying <strong>memory</strong>."],
+["Brainstorming what you could argue and which proofs to use.",0,"Finding what to say is <strong>invention</strong>."],
+["Choosing between a podcast, a poster, or a live speech.",3,"The mode of circulation is <strong>delivery</strong>."],
+["Using sprezzatura so your writing seems effortless.",2,"A <strong>stylistic</strong> choice."],
+["Some common organizational structures include problem-solution, chronology, climactic or hierarchical (from least to most important), and topical.",1,"Jasinski’s methods of <strong>arrangement</strong>."]]}};
+let T=[{n:"You",s:0}],cur=0,tab="how",JD={},ms="terms",MS=null,qs_="appeals",QS=null;
+const pt=(n,i=cur)=>{T[i].s+=n;drawT()},nxt=()=>{cur=(cur+1)%T.length;drawT()};
+function drawT(){$("#teams").innerHTML=T.map((t,i)=>`<div class="t${i==cur?" on":""}" data-i="${i}"><input value="${E(t.n)}" aria-label="Team name"><b>${t.s}</b><button data-d="-100" aria-label="Subtract 100">−</button><button data-d="100" aria-label="Add 100">+</button></div>`).join("")}
+$("#teams").onclick=e=>{const c=e.target.closest(".t");if(!c||e.target.tagName=="INPUT")return;const i=+c.dataset.i;if(e.target.dataset.d)T[i].s+=+e.target.dataset.d;else cur=i;drawT()};
+$("#teams").oninput=e=>{T[+e.target.closest(".t").dataset.i].n=e.target.value};
+$("#tc").onchange=e=>{const k=+e.target.value;T=Array.from({length:k},(_,i)=>({n:k==1?"You":"Team "+(i+1),s:0}));cur=0;$("#tl").textContent=k==1?"player":"teams";drawT()};
+$("#tabs").innerHTML=[["how","How to Play"],["jeo","Jeopardy"],["mat","Match-Up"],["qs","Quick Sort"]].map(a=>`<button data-tab="${a[0]}">${a[1]}</button>`).join("");
+function modal(h){$("#modal").innerHTML=h;$("#modal").hidden=false}
+const shut=()=>{$("#modal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")shut()});
+function jeo(){
+let h=`<p class="hint">${T.length>1?"The highlighted team picks a tile. ":""}Read the clue, then write down your team's answer. The first team to wave their answer in the air is the accepted response. The answer will be revealed and points awarded or deducted accordingly.</p><div class="board">`;
+J.forEach(c=>h+=`<div class="cat">${c[0]}</div>`);
+for(let r=0;r<3;r++)J.forEach((c,ci)=>{const k=ci+"-"+r;h+=`<button class="tile" data-k="${k}" ${JD[k]?"disabled":""}>${JD[k]?"":(r+1)*100}</button>`});
+h+="</div>";
+if(Object.keys(JD).length==15)h+=`<div class="card"><h2>Board cleared!</h2><p>Check the scoreboard for the winner.</p></div>`;
+return h+`<p><button class="x" data-reset="1">Reset board</button></p>`}
+function clue(k){
+const [ci,r]=k.split("-").map(Number),[q,a]=J[ci][1][r],v=(r+1)*100;
+modal(`<div class="card"><div class="meta">${J[ci][0]} for ${v}</div><p class="q">${q}</p><div id="rv"><button class="btn" id="show">Reveal answer</button></div><button class="x" id="close">Back to board</button></div>`);
+$("#close").onclick=shut;
+$("#show").onclick=()=>{
+$("#rv").innerHTML=`<p class="a">${a}</p>`+(T.length>1?T.map((t,i)=>`<button class="btn" data-w="${i}">${E(t.n)} +${v}</button>`).join(""):`<button class="btn" data-w="0">Got it +${v}</button>`)+`<button class="btn ghost" data-w="-1">${T.length>1?"Nobody":"Missed it"}</button>`;
+$("#rv").onclick=e=>{const w=e.target.dataset.w;if(w==null)return;if(+w>=0)pt(v,+w);JD[k]=1;nxt();shut();draw()}}}
+function startM(){const it=sh(MP[ms]).slice(0,8);MS={L:sh(it.map((p,i)=>[p[0],i])),R:sh(it.map((p,i)=>[p[1],i])),sel:null,ok:{},msg:""}}
+function mat(){
+if(!MS)startM();
+const d=Object.keys(MS.ok).length,col=(a,s)=>a.map(([t,i])=>`<button class="m${MS.ok[i]?" ok":""}${MS.sel&&MS.sel[0]==s&&MS.sel[1]==i?" sel":""}" data-s="${s}" data-i="${i}" ${MS.ok[i]?"disabled":""}>${t}</button>`).join("");
+return `<div class="pills">${[["terms","Terms"]].map(a=>`<button class="pill${a[0]==ms?" on":""}" data-ms="${a[0]}">${a[1]}</button>`).join("")}<button class="pill" data-ms="${ms}">Reshuffle</button></div>
+<p class="hint">${d==8?"All matched. Nicely done!":"The team with the fewest points starts. Pick one card on each side. A correct match scores 100 and the team goes again. A miss passes the turn to the team in second place."}</p><p class="msg">${MS.msg}</p>
+<div class="mg"><div>${col(MS.L,"l")}</div><div>${col(MS.R,"r")}</div></div>`}
+function qs(){
+if(!QS)QS={i:0,c:0,a:null,it:sh(Q[qs_].i)};
+const q=Q[qs_],S=QS,p=`<div class="pills">${Object.keys(Q).map(k=>`<button class="pill${k==qs_?" on":""}" data-qs="${k}">${Q[k].n}</button>`).join("")}</div>`;
+if(S.i>=S.it.length)return p+`<div class="card"><h2>${S.c} of ${S.it.length} correct</h2><button class="btn" id="qagain">Play again</button></div>`;
+const [t,a,w]=S.it[S.i],done=S.a!=null;
+return p+`<p class="hint">Question ${S.i+1} of ${S.it.length}. Up now: ${E(T[cur].n)}. Correct answers score 100.</p><div class="card"><p class="q">${t}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt${done?(j==a?" ok":j==S.a?" bad":""):""}" data-o="${j}" ${done?"disabled":""}>${o}</button>`).join("")}</div>${done?`<p class="why"><b>${S.a==a?"Correct.":"Not quite."}</b> ${w}</p><button class="btn" id="qnext">Next question</button>`:""}</div>`}
+function how(){return `<div class="card"><h2>How to Play</h2>
+<p><b>Setup.</b> Use the “Play as” menu to choose Solo or up to 8 teams. Click a team name to edit it. If playing on teams, choose one team member to act ask Speaker. The Speaker is the only player the scorekeeper will recognize when answering questions. The highlighted team is up, and turns rotate automatically. Use + and − on a team’s card to fix a score by hand.</p>
+<p><b>Jeopardy.</b> The highlighted team picks a tile. Read the clue, then write down your team's answer. The first team to wave their answer in the air is the accepted response. The answer will be revealed and points awarded or deducted accordingly. There is no daily double or final Jeopardy.</p>
+<p><b>Match-Up.</b> The team with the fewest points starts. Click one card on the left and one on the right. A correct match scores 100 and the team goes again. A miss passes the turn.</p>
+<p><b>Quick Sort.</b> Choose a set (Appeals & Timeliness, Brances, or Canons), read the scenario, and pick the category it fits. Correct answers score 100, and each answer shows a short explanation.</p>
+<p>The highest score wins. Playing solo? Try to beat your score!</p></div>`}
+function draw(){
+document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab==tab));
+$("#main").innerHTML={how,jeo,mat,qs}[tab]()}
+$("#tabs").onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;draw()}};
+$("#main").onclick=e=>{
+const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.k)return clue(d.k);
+if(d.reset){JD={};return draw()}
+if(d.ms){ms=d.ms;MS=null;return draw()}
+if(d.s){const i=+d.i;
+if(!MS.sel||MS.sel[0]==d.s)MS.sel=[d.s,i];
+else{if(MS.sel[1]==i){MS.ok[i]=1;MS.msg="Correct! +100 for "+E(T[cur].n);pt(100)}else{MS.msg="Not quite. Next team’s turn.";nxt()}MS.sel=null}
+return draw()}
+if(d.qs){qs_=d.qs;QS=null;return draw()}
+if(d.o!=null){const j=+d.o;QS.a=j;if(j==QS.it[QS.i][1]){QS.c++;pt(100)}return draw()}
+if(b.id=="qnext"){QS.i++;QS.a=null;nxt();return draw()}
+if(b.id=="qagain"){QS=null;return draw()}};
+drawT();draw();
+</script>
+</body>
+</html>
